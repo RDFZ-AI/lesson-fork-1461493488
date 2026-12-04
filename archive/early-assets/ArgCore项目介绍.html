@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArgCore项目介绍</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper2:#efe8d8; --ink:#2a2721; --ink2:#57534a;
+    --fade:#8d8676; --verm:#9e2b25; --verm2:#b5402f; --line:#d8d0bc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Source Han Sans SC",sans-serif;
+    line-height:1.9; letter-spacing:.02em;
+    background-image:radial-gradient(circle at 15% 8%, rgba(158,43,37,.045), transparent 42%),
+                     radial-gradient(circle at 88% 82%, rgba(60,72,88,.05), transparent 46%);
+  }
+  .serif{font-family:"KaiTi","STKaiti","SimKai","FangSong",serif}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px}
+  a{color:var(--verm);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== 顶部导航 ===== */
+  nav{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);
+    background:rgba(244,239,228,.88);border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand .dot{width:12px;height:26px;background:var(--verm);border-radius:2px}
+  nav .links a{margin-left:22px;color:var(--ink2);font-size:14.5px}
+  nav .links a:hover{color:var(--verm);text-decoration:none}
+
+  /* ===== 首屏 ===== */
+  header.hero{padding:96px 0 72px;text-align:center;position:relative}
+  .seal{
+    width:74px;height:74px;margin:0 auto 26px;background:var(--verm);color:#f6f1e6;
+    display:grid;place-items:center;border-radius:9px;transform:rotate(-3deg);
+    font-family:"KaiTi","STKaiti",serif;font-size:24px;line-height:1.15;
+    box-shadow:3px 4px 0 rgba(42,39,33,.14);
+  }
+  .hero h1{font-size:52px;letter-spacing:.06em;margin-bottom:6px}
+  .hero .en{color:var(--fade);font-size:15px;letter-spacing:.35em;text-transform:uppercase;margin-bottom:26px}
+  .hero .slogan{font-size:22px;color:var(--ink2);font-family:"KaiTi","STKaiti",serif}
+  .hero .slogan b{color:var(--verm);font-weight:600}
+  .hero .meta{margin-top:34px;display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .chip{
+    border:1px solid var(--line);background:var(--paper2);color:var(--ink2);
+    padding:6px 16px;border-radius:99px;font-size:13.5px;
+  }
+  .hero .cta{margin-top:40px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:13px 34px;border-radius:8px;font-size:16px;cursor:pointer;
+    border:1px solid var(--verm);transition:.2s;text-decoration:none!important;
+  }
+  .btn.primary{background:var(--verm);color:#f8f4ea}
+  .btn.primary:hover{background:var(--verm2)}
+  .btn.ghost{color:var(--verm);background:transparent}
+  .btn.ghost:hover{background:rgba(158,43,37,.07)}
+
+  /* ===== 章节 ===== */
+  section{padding:64px 0}
+  .kicker{color:var(--verm);font-weight:700;font-size:15px;letter-spacing:.2em;margin-bottom:10px}
+  h2{font-size:32px;margin-bottom:8px;letter-spacing:.04em}
+  .sub{color:var(--fade);margin-bottom:30px;font-size:15px}
+  .card{
+    background:#fbf8f0;border:1px solid var(--line);border-radius:14px;
+    padding:30px 32px;margin:18px 0;box-shadow:0 2px 10px rgba(42,39,33,.05);
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:38px}}
+
+  .pain{display:flex;gap:14px;align-items:flex-start}
+  .pain .q{
+    flex:none;width:34px;height:34px;border-radius:50%;background:var(--verm);color:#f8f4ea;
+    display:grid;place-items:center;font-family:"KaiTi",serif;font-size:17px;margin-top:4px;
+  }
+  .pain h3{font-size:17.5px;margin-bottom:4px}
+  .pain p{color:var(--ink2);font-size:15px}
+
+  blockquote.say{
+    border-left:4px solid var(--verm);background:var(--paper2);
+    padding:18px 24px;margin:22px 0;border-radius:0 10px 10px 0;
+    font-family:"KaiTi","STKaiti",serif;font-size:19px;color:var(--ink);
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:15px;background:#fbf8f0}
+  th,td{border:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top}
+  th{background:var(--paper2);font-weight:700;white-space:nowrap}
+  td:first-child{white-space:nowrap;font-weight:600}
+
+  .flow{display:flex;gap:0;flex-wrap:wrap;margin-top:8px}
+  .step{flex:1;min-width:180px;border:1px solid var(--line);background:#fbf8f0;padding:20px 18px;position:relative}
+  .step:first-child{border-radius:12px 0 0 12px}
+  .step:last-child{border-radius:0 12px 12px 0}
+  @media(max-width:760px){.step{border-radius:12px!important}}
+  .step .no{font-family:"KaiTi",serif;color:var(--verm);font-size:22px}
+  .step h4{margin:6px 0 6px;font-size:16.5px}
+  .step p{font-size:13.5px;color:var(--ink2);line-height:1.7}
+  .step .now{position:absolute;top:14px;right:14px;background:var(--verm);color:#fff;font-size:11.5px;padding:2px 10px;border-radius:99px}
+
+  .repo{
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    background:var(--ink);color:#e9e4d6;border-radius:14px;padding:26px 30px;
+  }
+  .repo .gh{font-size:34px}
+  .repo code{
+    background:rgba(255,255,255,.1);padding:6px 14px;border-radius:6px;
+    font-size:15px;word-break:break-all;
+  }
+  .repo a.btn{border-color:#c9c2ae;color:#efe9da;margin-left:auto}
+  .repo a.btn:hover{background:rgba(255,255,255,.1)}
+
+  /* ===== 反馈 ===== */
+  .fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.fb-grid{grid-template-columns:1fr}}
+  .fb-card{background:#fbf8f0;border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+  .fb-card h3{margin-bottom:8px;font-size:18px}
+  .fb-card p{color:var(--ink2);font-size:14.5px;margin-bottom:14px}
+  label.fl{display:block;font-size:13.5px;color:var(--ink2);margin:12px 0 4px}
+  select,textarea,input[type=text]{
+    width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;
+    padding:10px 12px;font-size:14.5px;font-family:inherit;color:var(--ink);
+  }
+  textarea{min-height:88px;resize:vertical}
+  .stars{display:flex;gap:6px;font-size:26px;cursor:pointer;user-select:none}
+  .stars span{color:#cfc8b4;transition:.15s}
+  .stars span.on{color:var(--verm)}
+  .hint{font-size:12.5px;color:var(--fade);margin-top:8px}
+  .fb-out{
+    display:none;margin-top:14px;background:var(--paper2);border:1px dashed var(--verm);
+    border-radius:8px;padding:14px;font-size:13.5px;white-space:pre-wrap;color:var(--ink2);
+  }
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:34px 0 60px;color:var(--fade);font-size:13.5px;text-align:center}
+  .vlist{list-style:none}
+  .vlist li{padding:10px 0 10px 30px;position:relative;color:var(--ink2);font-size:15.5px}
+  .vlist li::before{content:"·";color:var(--verm);font-size:30px;position:absolute;left:6px;top:-2px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="seal">论证<br>核心</div>
+    <h1>ArgCore</h1>
+    <div class="en">Argumentation Core · 高中议论文论证研习</div>
+    <p class="slogan">素材背了一堆，作文还是「论点加例子」？<br>我们想补上的，是<b>素材和观点之间缺失的那一段说理</b>。</p>
+    <div class="meta">
+      <span class="chip">人大附中 · AI 挑战实验室选修课</span>
+      <span class="chip">组员：刘正东 · 徐熙程</span>
+      <span class="chip">本学期长期项目</span>
+    </div>
+    <div class="cta">
+      <p style="color:var(--fade);font-size:15px">向下滚动，了解我们要解决的问题、目标用户与初步设想 ↓<br>视频与互动在课程的另一页面 <b style="color:var(--verm)">「ArgCore 互动试用」</b></p>
+    </div>
+  </div>
+</header>
+
+<section id="pain">
+  <div class="wrap">
+    <div class="kicker">01 · 我们要解决什么</div>
+    <h2>你缺的可能不是素材，是「怎么用」</h2>
+    <p class="sub">市面上的作文素材，大多只告诉你「这个人做了什么」，却不告诉你它能扣在哪个论点上、从哪个角度切进去最有力。</p>
+    <div class="grid2">
+      <div class="card pain"><div class="q">一</div><div><h3>背了不会用</h3><p>素材记了一堆，考场上不知道往哪个论点后面放，最后还是硬凑。</p></div></div>
+      <div class="card pain"><div class="q">二</div><div><h3>只有例子没有说理</h3><p>段落读起来是「观点 + 人名 + 故事」，中间缺过渡、缺分析，读起来很干。</p></div></div>
+      <div class="card pain"><div class="q">三</div><div><h3>一个人物只会一种用法</h3><p>提到鲁迅只会写批判国民性，提到苏轼只会写豁达——素材利用率太低。</p></div></div>
+      <div class="card pain"><div class="q">四</div><div><h3>资料散、查着慢</h3><p>素材散在笔记本、公众号、教辅里，写作业的当晚根本来不及翻。</p></div></div>
+    </div>
+    <blockquote class="say">素材不应该是「背下来的故事」，而应该是「拆得开、用得出的零件」。<br>这就是 ArgCore 想做的事。</blockquote>
+  </div>
+</section>
+
+<section id="who" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="kicker">02 · 目标用户与初步设想</div>
+    <h2>为谁做 · 做成什么样</h2>
+    <p class="sub">写给每一位要和议论文较劲的高中生——尤其是这两类同学。</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:6px">🎯 手上有素材，但用不出来</h3>
+        <p style="color:var(--ink2);font-size:15px">摘抄本很厚，作文分数却卡在中等。需要的是：每条素材标注<b>适用论点、切入角度、正反两面</b>，直接告诉你这段话能放在哪。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:6px">🌱 刚开始练议论文</h3>
+        <p style="color:var(--ink2);font-size:15px">连基本的论证结构都还没摸清。需要的是：<b>示范段落</b>把「从素材到观点」的过渡句一句句写出来，照着就能学。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:38px 0 12px;font-size:20px">你会在什么时候用它</h3>
+    <div class="grid3">
+      <div class="card"><b>写作业的当晚</b><p style="color:var(--ink2);font-size:14.5px;margin-top:6px">题目已经给了，要马上找到能用的材料——按论点检索，快。</p></div>
+      <div class="card"><b>考前复习</b><p style="color:var(--ink2);font-size:14.5px;margin-top:6px">想把熟悉的几则素材翻出新角度——角度多、层次深。</p></div>
+      <div class="card"><b>平时积累</b><p style="color:var(--ink2);font-size:14.5px;margin-top:6px">看别人怎么把材料写进段落——示范得像人话，不是套话。</p></div>
+    </div>
+
+    <h3 style="margin:38px 0 12px;font-size:20px">项目的四件产品</h3>
+    <table>
+      <tr><th>产品</th><th>是什么</th><th>现在进度</th></tr>
+      <tr><td>论证素材卡</td><td>每条素材标注适用论点、切入角度（含正反）、使用提醒，不是故事堆砌</td><td>首批整理中</td></tr>
+      <tr><td>写作方法文档</td><td>论证链条怎么搭、一段话怎么从素材过渡到观点</td><td>框架已成文</td></tr>
+      <tr><td>讲解短视频</td><td>一条视频讲清一个用法，2 分钟左右</td><td><b style="color:var(--verm)">两条样片已上线 ✓</b></td></tr>
+      <tr><td>检索网站</td><td>素材、文档、视频放在一起，打开就能查</td><td>规划中（第三阶段）</td></tr>
+    </table>
+    <p class="hint" style="margin-top:12px">素材范围不限于传统文化：中华精神是做得最深的重点板块，历史人物、科技、社会议题、国外人文也会收录。判断标准只有一条——放进高中议论文里，能不能真的用上。</p>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <div class="kicker">03 · 现在就能试</div>
+    <h2>两条样片，各两分钟</h2>
+    <p class="sub">代表项目的两大核心能力：纵向串联 & 一材多用。看完顺手点两下、玩个 30 秒小游戏，就算给我们反馈了。</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="kicker" style="letter-spacing:.1em">样片 ①</div>
+        <h3 style="font-size:20px;margin-bottom:6px">家国情怀：一条线，串起三千年</h3>
+        <p style="color:var(--ink2);font-size:14.5px">从张载、顾炎武，到林则徐、林觉民，再到方志敏——把跨时代的素材串成一条论证主线，附考场示范段。</p>
+      </div>
+      <div class="card">
+        <div class="kicker" style="letter-spacing:.1em">样片 ②</div>
+        <h3 style="font-size:20px;margin-bottom:6px">鲁迅，不止批判：一材多用</h3>
+        <p style="color:var(--ink2);font-size:14.5px">国民性批判、「历史中间物」、寄望青年——一个人物拆出三个角度，适配多道作文题，附考场示范段。</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:26px">
+      <p style="color:var(--ink2);font-size:15px">🎬 视频与互动在本课程的另一页面 <b style="color:var(--verm)">「ArgCore 互动试用」</b><br>两条两分钟的样片 + 30 秒小游戏 + 一键反馈，都在那边。</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="kicker">04 · 推进路线</div>
+    <h2>一个阶段做完，再进下一个</h2>
+    <p class="sub">不并行赶工，每一步都在仓库里留记录，欢迎随时查证。</p>
+    <div class="flow">
+      <div class="step"><span class="now">进行中</span><div class="no">壹</div><h4>起步</h4><p>建仓、立项、首批素材、两条样片、发出链接收集第一轮反馈。</p></div>
+      <div class="step"><div class="no">贰</div><h4>补内容</h4><p>按高考高频主题分批扩充素材，方法文档写到能独立看懂。</p></div>
+      <div class="step"><div class="no">叁</div><h4>搭网站</h4><p>素材、文档、视频合并成一个能检索、能分类的页面。</p></div>
+      <div class="step"><div class="no">肆</div><h4>收反馈迭代</h4><p>按同学的实际使用调整内容，最后整理成期末展示的完整成果。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="repo">
+  <div class="wrap">
+    <div class="kicker">05 · 代码仓库</div>
+    <h2>所有东西都在 GitHub 上</h2>
+    <p class="sub">素材、脚本、文档、网站源码，每一次修改都有记录。</p>
+    <div class="repo">
+      <span class="gh">⌥</span>
+      <div>
+        <div style="font-weight:700;margin-bottom:6px">github.com/dongdong0323/ArgCore</div>
+        <code>docs 文档 · materials 素材 · site 网站源码</code>
+      </div>
+      <a class="btn" href="https://github.com/dongdong0323/ArgCore" target="_blank" rel="noopener">打开仓库 ↗</a>
+    </div>
+    <p class="hint" style="margin-top:10px">仓库目前为私有，组员受邀加入；对外展示以本页和试用页为主。如按钮无法点击，请手动复制网址到浏览器打开：https://github.com/dongdong0323/ArgCore</p>
+  </div>
+</section>
+
+<section id="feedback" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="kicker">06 · 反馈入口</div>
+    <h2>好不好用，你说了算</h2>
+    <p class="sub">这个项目能不能站得住，不看我们自己觉得怎么样，看你们拿到手会不会用。三条通道，挑顺手的。</p>
+    <div class="fb-grid">
+      <div class="fb-card">
+        <h3>① 页面反馈（最快，30 秒）</h3>
+        <p>填完点「生成反馈」，复制发给刘正东或徐熙程即可，不用登录任何账号。</p>
+        <label class="fl">你是在什么场景下看的？</label>
+        <select id="fbScene">
+          <option>写作业找素材时</option><option>考前复习</option><option>随便看看</option><option>老师/同学推荐来的</option>
+        </select>
+        <label class="fl">整体感觉</label>
+        <div class="stars" id="fbStars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <label class="fl">哪里没看懂 / 用不上？希望我们怎么改？</label>
+        <textarea id="fbText" placeholder="比如：示范段太短；想要「科技」主题的素材；视频语速有点快……"></textarea>
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <button class="btn primary" style="border:none" onclick="makeFeedback('page')">生成反馈文本</button>
+        </div>
+        <div class="fb-out" id="fbOut"></div>
+        <p class="hint">也可以在视频试用页底部提交更详细的反馈。</p>
+      </div>
+      <div class="fb-card">
+        <h3>② GitHub Issues</h3>
+        <p>仓库已开启 Issues，按模板填三项：使用场景、卡点、建议。意见进来就是可处理的，不是一句「还行」。</p>
+        <a class="btn ghost" href="https://github.com/dongdong0323/ArgCore/issues" target="_blank" rel="noopener">去提 Issue ↗</a>
+        <p class="hint" style="margin-top:8px">如无法点击，复制打开：https://github.com/dongdong0323/ArgCore/issues</p>
+        <h3 style="margin-top:28px">③ 直接私聊</h3>
+        <p>班群里直接找刘正东或徐熙程，口头意见我们也会记进反馈表，标注来源，每周更新处理状态。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="serif" style="font-size:17px;color:var(--ink2)">「论证之道，不在堆叠，而在贯通。」</p>
+    <p style="margin-top:10px">ArgCore · 高中议论文论证研习项目 ｜ 刘正东 · 徐熙程 ｜ 人大附中 AI 挑战实验室</p>
+    <p style="margin-top:4px">v1.0 · 2026 年 11 月 · 本页与样片均为阶段性成果，持续迭代中</p>
+  </div>
+</footer>
+
+<script>
+  // 星级
+  let rating = 0;
+  const stars = document.querySelectorAll('#fbStars span');
+  stars.forEach((s, i) => s.addEventListener('click', () => {
+    rating = i + 1;
+    stars.forEach((t, j) => t.classList.toggle('on', j <= i));
+  }));
+  function makeFeedback() {
+    const scene = document.getElementById('fbScene').value;
+    const text = document.getElementById('fbText').value.trim() || '（未填写）';
+    const out = document.getElementById('fbOut');
+    const msg = `【ArgCore 反馈】\n使用场景：${scene}\n整体评分：${rating ? '★'.repeat(rating) : '（未评分）'}\n意见与建议：${text}`;
+    out.style.display = 'block';
+    out.textContent = msg + '\n\n（已尝试复制到剪贴板，如未成功请手动复制）';
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+  }
+</script>
+</body>
+</html>
