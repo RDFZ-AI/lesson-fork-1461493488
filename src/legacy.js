@@ -2,3 +2,6 @@
 import '../argument-workshop/assets/data.js';
 import '../argument-workshop/assets/workshop.js';
 import '../argument-workshop/assets/app.js';
+/* Incremental coach layer: loads after the controller so it can observe existing renders. */
+import '../argument-workshop/assets/coach.js';
+import '../argument-workshop/assets/coach-view.js';
